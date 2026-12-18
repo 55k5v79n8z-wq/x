@@ -30,7 +30,20 @@ X API の料金は、2026年12月時点で第三者のまとめサイトに載�
 
 ---
 
-## 設定手順（パソコンに何もインストールしなくてできます）
+## 設定手順
+
+### 0. Cloudflare に貼り付けるファイルを作る
+
+貼り付け用のファイル `dist/index.js` はリポジトリに入っていないので、最初に一度だけ自分のパソコンで作ります。
+
+1. https://nodejs.org から Node.js（LTS 版）をインストールする。
+2. GitHub のこのリポジトリのページで「Code」→「Download ZIP」を押し、ダウンロードした ZIP を展開する。
+3. 展開したフォルダでターミナル（Windows は PowerShell、Mac はターミナル）を開き、次の2行を順に実行する。
+   ```
+   npm install
+   npm run build
+   ```
+4. フォルダの中に `dist/index.js` ができていれば成功です。手順5で使います。
 
 所要時間は1〜2時間です。各サービスで発行されるキー（長い英数字）は、メモ帳などに一時的に控えておいてください。**キーは他人に見せないでください。**
 
@@ -72,7 +85,7 @@ X API の料金は、2026年12月時点で第三者のまとめサイトに載�
 1. https://dash.cloudflare.com に登録する。
 2. **Workers & Pages** → 作成（Create） → 「Hello World」から始める → 名前を `x-fact-bot` にしてデプロイ。
 3. できた Worker の URL（`https://x-fact-bot.〇〇.workers.dev`）を控える。
-4. 「コードを編集（Edit code）」を開き、中身を全部消して、このフォルダの **`dist/index.js` の中身を丸ごと貼り付け** → デプロイ。
+4. 「コードを編集（Edit code）」を開き、中身を全部消して、手順0で作った **`dist/index.js` の中身を丸ごと貼り付け** → デプロイ。
 5. **保存場所（D1 データベース）を作る**：Storage & Databases → D1 → 作成。名前は `x-fact-bot`。中の表は bot が最初に動いたときに自動で作ります。
 6. Worker の **設定（Settings）→ バインディング（Bindings）** → 追加 → D1 database
    - 変数名：`DB`
