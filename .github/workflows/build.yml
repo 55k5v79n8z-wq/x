@@ -1,0 +1,46 @@
+# コードが変わるたびに、テストして、Cloudflare に貼り付ける dist/index.js を作り、
+# Releases ページ（タグ latest）に置く。
+name: Build paste file
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-paste-file
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+      - name: Releases ページに置く
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git tag -f latest
+          git push -f origin latest
+          NOTES="Cloudflare に貼り付けるファイルです。下の index.js をダウンロードしてください。（作成元: ${GITHUB_SHA::7}）"
+          if gh release view latest >/dev/null 2>&1; then
+            gh release edit latest --title "貼り付け用ファイル（最新）" --notes "$NOTES"
+            gh release upload latest dist/index.js --clobber
+          else
+            gh release create latest dist/index.js --title "貼り付け用ファイル（最新）" --notes "$NOTES" --latest
+          fi

@@ -32,18 +32,14 @@ X API の料金は、2026年12月時点で第三者のまとめサイトに載�
 
 ## 設定手順
 
-### 0. Cloudflare に貼り付けるファイルを作る
+### 0. Cloudflare に貼り付けるファイルをダウンロードする
 
-貼り付け用のファイル `dist/index.js` はリポジトリに入っていないので、最初に一度だけ自分のパソコンで作ります。
+パソコンに何もインストールする必要はありません。
 
-1. https://nodejs.org から Node.js（LTS 版）をインストールする。
-2. GitHub のこのリポジトリのページで「Code」→「Download ZIP」を押し、ダウンロードした ZIP を展開する。
-3. 展開したフォルダでターミナル（Windows は PowerShell、Mac はターミナル）を開き、次の2行を順に実行する。
-   ```
-   npm install
-   npm run build
-   ```
-4. フォルダの中に `dist/index.js` ができていれば成功です。手順5で使います。
+1. https://github.com/55k5v79n8z-wq/x/releases/latest を開く。
+2. 「Assets」の中の **`index.js`** を押してダウンロードする。手順5で使います。
+
+このファイルは、コードが変わるたびに GitHub が自動で作り直しています（Actions タブの「Build paste file」）。
 
 所要時間は1〜2時間です。各サービスで発行されるキー（長い英数字）は、メモ帳などに一時的に控えておいてください。**キーは他人に見せないでください。**
 
@@ -85,7 +81,7 @@ X API の料金は、2026年12月時点で第三者のまとめサイトに載�
 1. https://dash.cloudflare.com に登録する。
 2. **Workers & Pages** → 作成（Create） → 「Hello World」から始める → 名前を `x-fact-bot` にしてデプロイ。
 3. できた Worker の URL（`https://x-fact-bot.〇〇.workers.dev`）を控える。
-4. 「コードを編集（Edit code）」を開き、中身を全部消して、手順0で作った **`dist/index.js` の中身を丸ごと貼り付け** → デプロイ。
+4. 「コードを編集（Edit code）」を開き、中身を全部消して、手順0でダウンロードした **`index.js` の中身を丸ごと貼り付け** → デプロイ。
 5. **保存場所（D1 データベース）を作る**：Storage & Databases → D1 → 作成。名前は `x-fact-bot`。中の表は bot が最初に動いたときに自動で作ります。
 6. Worker の **設定（Settings）→ バインディング（Bindings）** → 追加 → D1 database
    - 変数名：`DB`
@@ -140,7 +136,7 @@ X API の料金は、2026年12月時点で第三者のまとめサイトに載�
 ## 中身を変えたいとき（開発者向け）
 
 設定は `src/config.js` にまとまっています（投稿時刻、本数、検索語、解説の題材、キャラ設定）。
-変更したら `npm install` → `npm test` → `npm run build` で `dist/index.js` を作り直し、Cloudflare に貼り直してください。
+変更して main に push すると、GitHub が自動でテストし、貼り付け用の `index.js` を作り直して Releases ページに置きます。それをダウンロードして Cloudflare に貼り直してください。手元で作るときは `npm install` → `npm test` → `npm run build` で `dist/index.js` ができます。
 `npx wrangler login` してから `npm run deploy` でも反映できます（その場合は `wrangler.toml` の D1 の id などを埋めてください）。
 
 | ファイル | 役割 |
