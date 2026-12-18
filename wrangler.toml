@@ -1,0 +1,27 @@
+name = "x-fact-bot"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# 15分ごとに起動し、日本時間の予定（src/config.js の SCHEDULE）に合わせて動く
+[triggers]
+crons = ["*/15 * * * *"]
+
+# 下書きや投稿履歴の保存先（D1）。`npx wrangler d1 create x-fact-bot` で作った id に書き換える
+# 表は最初の実行時に自動で作られる
+[[d1_databases]]
+binding = "DB"
+database_name = "x-fact-bot"
+database_id = "REPLACE_WITH_YOUR_D1_ID"
+
+[vars]
+# "true" の間は X に投稿せず、記録だけ残す。動作を確認してから "false" にする
+DRY_RUN = "true"
+OPENAI_MODEL = "gpt-5-mini"
+# 承認メールの宛先（Resend に登録したメールアドレス）
+APPROVER_EMAIL = "REPLACE_WITH_YOUR_EMAIL"
+# デプロイ後に表示される URL（例: https://x-fact-bot.xxxx.workers.dev）
+PUBLIC_URL = "REPLACE_WITH_YOUR_WORKER_URL"
+
+# 以下は `npx wrangler secret put 名前` で登録する（ここには書かない）
+# OPENAI_API_KEY, X_API_KEY, X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET,
+# RESEND_API_KEY, APPROVAL_SECRET
