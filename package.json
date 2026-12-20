@@ -7,7 +7,9 @@
     "test": "node --no-warnings --test test/*.test.js",
     "dev": "wrangler dev --test-scheduled",
     "deploy": "wrangler deploy",
-    "build": "wrangler deploy --dry-run --outdir dist"
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "eval:review": "npx -y promptfoo@0.128.0 eval -c evals/review.yaml --no-cache --repeat 3",
+    "eval:general": "npx -y promptfoo@0.128.0 eval -c evals/general.yaml --no-cache"
   },
   "devDependencies": {
     "wrangler": "^4"
