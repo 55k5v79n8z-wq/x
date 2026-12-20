@@ -149,3 +149,5 @@ X API の料金は、2026年12月時点で第三者のまとめサイトに載�
 | `src/x.js` / `src/oauth1.js` | X への投稿 |
 | `src/email.js` / `src/pages.js` | 承認メールと承認ページ |
 | `test/bot.test.js` | 動作テスト（`npm test`） |
+| `evals/` | AI の指示文を本物の API で試す評価（`npm run eval:review`。手順は `evals/README.md`） |
+| `AGENTS.md` | Codex などのコーディング AI 向けの作業メモ |
